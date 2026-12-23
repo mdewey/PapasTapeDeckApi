@@ -51,8 +51,9 @@ namespace DadsTapesApi
       double expirationMinutes = 10; // Default to 10 minutes
       if (!string.IsNullOrEmpty(tape.Length) && TimeSpan.TryParse(tape.Length, out var duration))
       {
-        // Set expiration to the duration of the tape plus a 5-minute buffer
-        expirationMinutes = duration.TotalMinutes + 5;
+        // Set expiration to the duration of the tape plus a 2-hour buffer,
+        // so long pauses (e.g. while casting to a TV) don't break seeking
+        expirationMinutes = duration.TotalMinutes + 120;
         // Cap at 7 days (AWS S3 max for presigned URLs)
         if (expirationMinutes > 10080) // 7 days in minutes
         {
